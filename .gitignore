@@ -1,0 +1,18 @@
+# Build artifacts & virtualenv
+build/
+build_*/
+cmake-build-*/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+*.o
+*.so
+*.dylib
+
+# Raw binary market data feeds & sample dumps (generated or downloaded)
+data/
+
+# OS files
+.DS_Store

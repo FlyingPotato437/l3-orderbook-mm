@@ -1,0 +1,6 @@
+find_package(Threads REQUIRED)
+add_executable(bench_google bench_google.cpp)
+target_link_libraries(bench_google PRIVATE lob_core benchmark::benchmark_main Threads::Threads)
+add_executable(bench_replay bench_replay.cpp)
+target_link_libraries(bench_replay PRIVATE lob_core Threads::Threads)
+target_compile_options(bench_replay PRIVATE -g -fno-omit-frame-pointer)

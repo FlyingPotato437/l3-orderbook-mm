@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lob-mm"
+version = "0.1.0"
+description = "Queue-aware Avellaneda-Stoikov + OFI market-making simulator on an exact L3 FIFO order book"
+requires-python = ">=3.9"
+dependencies = ["numpy", "matplotlib"]
+
+[tool.setuptools]
+package-dir = { "" = "python" }
+packages = ["lob_mm"]
+
+[tool.setuptools.package-data]
+lob_mm = ["_lob_core*.so", "_lob_core*.pyd"]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
+pythonpath = ["python"]

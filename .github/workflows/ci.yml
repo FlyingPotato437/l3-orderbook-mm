@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install nanobind numpy scipy pandas matplotlib pytest
+
+      - name: Configure and build C++20 engine, tests, benchmarks & nanobind bindings
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DPython_EXECUTABLE="$(which python)"
+          cmake --build build -j4
+
+      - name: Run C++ CTest suite (35 tests incl. zero-alloc proof & 250k diff fuzz)
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run Python queue-aware simulator & bindings test suite
+        env:
+          PYTHONPATH: python
+        run: pytest python/tests -v
